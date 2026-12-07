@@ -129,8 +129,15 @@ h2{font-family:var(--title);font-weight:400;font-size:36px;line-height:1.1;color
 .ap p{margin:0;font-size:15px}
 .demand-h{text-align:center;margin-top:34px}
 .chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.chips li{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:15px;color:var(--ink)}
-.chips li::before{content:"";width:10px;height:10px;background:var(--mid);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.chips li{display:contents}
+.chips button{font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:15px;color:var(--ink);transition:background .2s ease,color .2s ease}
+.chips button::before{content:"";width:10px;height:10px;background:var(--mid);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.chips button[aria-expanded=true]{background:var(--btn,#364b86);border-color:transparent;color:#fdfcf7}
+.chips button[aria-expanded=true]::before{background:#bad5e9}
+.chips button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chip-hint{text-align:center !important;font-size:13px;color:var(--soft);margin:-4px 0 14px;letter-spacing:.02em}
+.chip-txt{margin:16px 0 0;padding:16px 20px;border-radius:18px;background:var(--sky);color:var(--ink);font-size:15px;line-height:1.6}
+.chip-txt b{display:block;font-family:var(--title);font-weight:500;font-size:18px;margin-bottom:4px}
 .pub{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
 .pub div{background:var(--sky);border-radius:18px;padding:18px 20px}
 .pub h3{margin:0 0 4px;font-size:18px;font-weight:500;font-family:var(--title);color:var(--ink)}
@@ -312,17 +319,22 @@ details p{font-size:15px}
     <p>Sessões semanais de 50 minutos, que você pode fazer de onde estiver, pela plataforma Google Meet. Se preferir, também podem ser por videochamada no WhatsApp ou de outro jeito que funcione melhor para você. Sou flexível e combinamos juntos.</p>
   </div>
   <h3 class="tl-h demand-h">Demandas que costumo acompanhar</h3>
+  <p class="chip-hint">Toque em um tema para saber mais</p>
   <ul class="chips">
-    <li>Ansiedade</li>
-    <li>Autoestima</li>
-    <li>Autoconhecimento</li>
-    <li>Relacionamentos</li>
-    <li>Comunicação</li>
-    <li>Limites</li>
-    <li>Conflitos familiares</li>
-    <li>Desafios da adolescência</li>
-    <li>Transições e escolhas</li>
+    <li><button type="button" aria-expanded="false" aria-controls="demand-txt" data-d="Preocupação constante, tensão no corpo e dificuldade de desligar a mente. Na terapia, entendemos o que alimenta a ansiedade e desenvolvemos formas mais flexíveis de lidar com ela.">Ansiedade</button></li>
+    <li><button type="button" aria-expanded="false" aria-controls="demand-txt" data-d="Desânimo, cansaço e falta de prazer nas coisas que antes faziam sentido. Acolhemos esse momento e construímos, passo a passo, caminhos para retomar o que é importante para você.">Depressão</button></li>
+    <li><button type="button" aria-expanded="false" aria-controls="demand-txt" data-d="Esgotamento ligado ao trabalho ou aos estudos, quando o cansaço não passa nem com descanso. Olhamos para a rotina, as exigências e os limites para encontrar um ritmo mais sustentável.">Burnout</button></li>
+    <li><button type="button" aria-expanded="false" aria-controls="demand-txt" data-d="Pensamentos intrusivos que geram angústia e rituais ou checagens difíceis de interromper. A TCC tem estratégias bem estabelecidas para o TOC, aplicadas com cuidado e no seu tempo.">TOC</button></li>
+    <li><button type="button" aria-expanded="false" aria-controls="demand-txt" data-d="Autocrítica intensa, comparação e a sensação de nunca ser suficiente. Trabalhamos a forma como você se enxerga e se trata, construindo uma relação mais gentil consigo.">Autoestima</button></li>
+    <li><button type="button" aria-expanded="false" aria-controls="demand-txt" data-d="Para quem quer se entender melhor: perceber seus padrões, reconhecer seus valores e o que realmente importa na sua vida.">Autoconhecimento</button></li>
+    <li><button type="button" aria-expanded="false" aria-controls="demand-txt" data-d="Dificuldades nas relações amorosas, nas amizades ou no trabalho. Entendemos os padrões que se repetem e buscamos vínculos mais saudáveis.">Relacionamentos</button></li>
+    <li><button type="button" aria-expanded="false" aria-controls="demand-txt" data-d="Dificuldade de se expressar, de pedir o que precisa ou de lidar com conflitos. Desenvolvemos formas mais claras e assertivas de se comunicar.">Comunicação</button></li>
+    <li><button type="button" aria-expanded="false" aria-controls="demand-txt" data-d="Dificuldade de dizer não e sobrecarga para agradar os outros. Aprendemos a reconhecer e sustentar seus limites, com menos culpa.">Limites</button></li>
+    <li><button type="button" aria-expanded="false" aria-controls="demand-txt" data-d="Brigas, distanciamento ou tensões em casa. Olhamos para essas relações e para o seu lugar nelas, buscando mais compreensão e diálogo.">Conflitos familiares</button></li>
+    <li><button type="button" aria-expanded="false" aria-controls="demand-txt" data-d="Mudanças, identidade, escola, amizades e as pressões dessa fase, em um espaço só do adolescente, com o cuidado de manter a família por perto.">Desafios da adolescência</button></li>
+    <li><button type="button" aria-expanded="false" aria-controls="demand-txt" data-d="Mudança de cidade ou de carreira, fim de um relacionamento, início da vida adulta. Um espaço para pensar com calma nas escolhas e nos recomeços.">Transições e escolhas</button></li>
   </ul>
+  <p class="chip-txt" id="demand-txt" aria-live="polite" hidden></p>
 </section>
 
 <section class="sec" id="primeiro-contato" aria-labelledby="h-contato">
@@ -390,6 +402,13 @@ details p{font-size:15px}
     for(const el of els){const r=el.getBoundingClientRect();if(r.top<innerHeight){continue}el.classList.add('rv');io.observe(el)}
   }
 }
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{
+  const box=document.getElementById('demand-txt'),open=b.getAttribute('aria-expanded')==='true';
+  document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-expanded','false'));
+  if(open){box.hidden=true;return}
+  b.setAttribute('aria-expanded','true');
+  box.innerHTML='';const t=document.createElement('b');t.textContent=b.textContent;box.append(t,b.dataset.d);box.hidden=false;
+}));
 </script>
 </body>
 </html>
