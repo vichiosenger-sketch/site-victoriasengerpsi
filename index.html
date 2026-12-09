@@ -81,8 +81,9 @@ h2{font-family:var(--title);font-weight:400;font-size:36px;line-height:1.1;color
 .sec h3.sub{text-align:center}
 .sec p{margin:0 0 12px;color:var(--soft)}
 .sec p strong{color:var(--ink);font-weight:500}
-.about{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-.about .pic{order:-1;width:72%;max-width:300px;margin:0 auto;border-radius:200px 200px 24px 24px;overflow:hidden;aspect-ratio:800/755;background:linear-gradient(180deg,#bad5e9,#6e96d1)}
+.about{display:grid;grid-template-columns:minmax(0,1fr);column-gap:20px}
+.about .pic{margin-bottom:22px !important}
+.about .pic{width:72%;max-width:300px;margin:0 auto;border-radius:200px 200px 24px 24px;overflow:hidden;aspect-ratio:800/755;background:linear-gradient(180deg,#bad5e9,#6e96d1)}
 .about .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .form{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
 .form li{position:relative;padding-left:26px;color:var(--soft);font-size:15px}
@@ -195,7 +196,7 @@ details p{font-size:15px}
 .foot img{width:34px;margin:0 auto 8px}
 
 /* texto justificado */
-.sec p,.form li,.belief li,.ap p,.place p,.pub p,.steps p,details p,.vinc p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.sec p,.form li,.belief li,.ap p,.place p,.pub p,.steps p,details p,.vinc p{text-align:justify;hyphens:manual;-webkit-hyphens:manual}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}.seal svg{animation:none}.rv{opacity:1;transform:none;transition:none}}
 /* computador: layout largo, em paisagem */
 @media(min-width:900px){
@@ -219,9 +220,10 @@ details p{font-size:15px}
   .btn small{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .sec{max-width:1120px;margin:0 auto;padding:96px 56px 8px}
   h2{font-size:48px;margin-bottom:32px}
-  .about{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;align-items:center}
-  .about .pic{order:0;width:100%;max-width:400px}
-  #sobre>p{max-width:none;margin-top:28px}
+  .about{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:72px;align-items:start}
+  .about h2{grid-column:1;grid-row:1;text-align:left;font-size:60px;margin:0 0 24px}
+  .about .about-txt{grid-column:1;grid-row:2}
+  .about .pic{grid-column:2;grid-row:1/span 2;width:100%;max-width:480px;margin:0 0 0 auto !important;align-self:center}
   #formacao{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:72px;align-items:start}
   #formacao>h2{grid-column:1/-1}
   #formacao>.tl{grid-column:1;grid-row:2/span 6}
@@ -294,17 +296,14 @@ details p{font-size:15px}
   </a>
 </nav>
 
-<section class="sec" id="sobre" aria-labelledby="h-sobre">
+<section class="sec about" id="sobre" aria-labelledby="h-sobre">
   <h2 id="h-sobre">Prazer, Victória!</h2>
-  <div class="about">
-    <div>
-      <p>Olá! Sou <strong>Victória Chiodelli Senger</strong>, psicóloga clínica formada pela PUCRS. Acredito que um espaço terapêutico seguro e acolhedor é o ponto de partida para qualquer processo de mudança, e é isso que busco oferecer para <strong>adolescentes e adultos</strong> que chegam até mim.</p>
-      <p>Atendo a partir da <strong>Terapia Cognitivo-Comportamental (TCC)</strong> e das <strong>Terapias Contextuais</strong>, abordagens com sólida base científica.</p>
-    </div>
-    <div class="pic"><img src="img/victoria-recorte.png" alt="Victória de roupa preta, sorrindo e olhando para cima"></div>
+  <div class="pic"><img src="img/victoria-recorte.png" alt="Victória de roupa preta, sorrindo e olhando para cima"></div>
+  <div class="about-txt">
+    <p>Olá! Sou <strong>Victória Chiodelli Senger</strong>, psicóloga clínica formada pela PUCRS. Acredito que um espaço terapêutico seguro e acolhedor é o ponto de partida para qualquer processo de mudança, e é isso que busco oferecer para <strong>adolescentes e adultos</strong> que chegam até mim.</p>
+    <p>Atendo a partir da <strong>Terapia Cognitivo-Comportamental (TCC)</strong> e das <strong>Terapias Contextuais</strong>, abordagens com sólida base científica.</p>
+    <p>Entendo que cada pessoa é singular, marcada por experiências e vivências únicas. Por isso, conduzo os atendimentos respeitando essa individualidade, em um espaço acolhedor, afetivo e espontâneo, para trilharmos juntos um processo terapêutico ético, humano, sensível, inclusivo e diverso.</p>
   </div>
-  <p>Entendo que cada pessoa é singular, marcada por experiências e vivências únicas. Por isso, conduzo os atendimentos respeitando essa individualidade, em um espaço acolhedor, afetivo e espontâneo, para trilharmos juntos um processo terapêutico ético, humano, sensível, inclusivo e diverso.</p>
-
 </section>
 
 <section class="sec" id="formacao" aria-labelledby="h-form">
@@ -364,7 +363,7 @@ details p{font-size:15px}
 
 <section class="sec" id="atendimento" aria-labelledby="h-atend">
   <h2 id="h-atend">Atendimentos</h2>
-  <p>Atendimento individual para quem busca um espaço seguro para trabalhar questões emocionais, comportamentais e de auto&shy;co&shy;nhe&shy;ci&shy;men&shy;to.</p>
+  <p>Atendimento individual para quem busca um espaço seguro para trabalhar questões emocionais, comportamentais e de autoconhecimento.</p>
   <div class="pub">
     <div><h3>Adolescentes</h3><p>Acompanhamento que considera as particularidades e os desafios dessa fase. Como são menores de idade, mantenho contato regular com os pais ou responsáveis e também faço sessões com eles ao longo do processo.</p></div>
     <div><h3>Adultos</h3><p>Suporte terapêutico para diversas demandas emocionais e comportamentais.</p></div>
